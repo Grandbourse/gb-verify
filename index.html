@@ -1,68 +1,27 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GB Verify · GrandBourse</title>
-<meta name="theme-color" content="#081c16">
-<meta name="description" content="Explore the evidence behind an individual whisky bottle. Review the source record and physical condition separately.">
+<meta name="theme-color" content="#f8f7f2">
+<meta name="description" content="Get a provisional GB Rating for your whisky. Examine visible bottle condition and compare label identifiers with source records in your browser.">
 <link rel="icon" href="assets/gb.svg">
-<link rel="stylesheet" href="assets/house.css">
+<link rel="stylesheet" href="assets/verify.css">
 </head>
 <body>
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="https://grandbourse.com/?lang=en#house" aria-label="GrandBourse home"><img src="assets/gb.svg" alt=""><img src="assets/word.svg" alt="GrandBourse"></a>
-    <nav><button id="guide">Rating guide</button><a href="https://github.com/Vailliu5/gb-verify" target="_blank" rel="noopener">GitHub ↗</a></nav>
-  </div>
-  <div class="cover"><div class="wrap">
-    <div class="overline">Single bottle review</div>
-    <h1>GB <em>Verify</em></h1>
-    <p>Trace the whisky to its source. Review the bottle’s condition.</p>
-  </div></div>
-</header>
-<main class="wrap">
-  <div class="cases">
-    <span class="eyebrow">Sample records</span>
-    <div id="samples" role="group" aria-label="Sample records">
-      <button data-case="A3">A3 / —</button><button data-case="A5">A5 / —</button><button data-case="S">S / 8</button><button data-case="SS">SS / 9</button>
-    </div>
-    <button id="reset">↺ &nbsp;Reset sample</button>
-  </div>
-  <div class="layout">
-    <section>
-      <nav id="tabs" aria-label="Review sections">
-        <button data-page="proof">GB Provenance</button>
-        <button data-page="vision">GB Vision</button>
-        <button data-page="log">Review log</button>
-      </nav>
-      <div id="miniBar">Rating preview <b id="miniResult"></b></div><div id="panel"></div>
-    </section>
-    <aside>
-      <div class="card">
-        <div class="idline"><span class="eyebrow">GB Rating</span><span id="digital"></span></div>
-        <div aria-live="polite" id="outcome"></div>
-        <div class="actions"><button id="save">Save review</button><button id="export">Export JSON ↓</button></div>
-        <div id="note" role="status"></div>
-      </div>
-      <p class="fine">Pilot preview · Fictional records. The interactive checks run locally. No live AI, authentication or certificate issuance.</p>
-    </aside>
-  </div>
-</main>
-<footer class="wrap">
-  <span>GrandBourse &nbsp; / &nbsp; GB Verify</span>
-  <nav><a href="https://github.com/Vailliu5/gb-verify/blob/main/skills/gb-provenance/SKILL.md">Provenance skill ↗</a><a href="https://github.com/Vailliu5/gb-verify/blob/main/skills/gb-vision/SKILL.md">Vision skill ↗</a></nav>
-</footer>
-<dialog id="dialog" aria-labelledby="titleGuide"><form method="dialog"><button class="close" aria-label="Close guide">×</button></form>
-<div class="eyebrow">GrandBourse · Pilot</div><h2 id="titleGuide">Reading a GB Rating</h2>
-<p>The letter describes provenance. The number describes physical condition. Either can change independently.</p>
-<div id="scale"></div>
-<h3>Physical condition</h3>
-<p>Seal 1–4, same-batch fill level 0–3, label 0–2 and glass 0–1. A dash means no completed score. A photo alone cannot earn points.</p>
-<p>Two independent blind reports must agree on every item. A third reviewer decides any difference. This demo records the results of that process. It does not conduct blind reviews.</p>
-<p>Use the highest supported tier. Previous tiers and on-chain sales are optional. A material conflict pauses the preview until reviewed. A rating records evidence at a point in time.</p>
-</dialog>
-<noscript>Enable JavaScript for the local review worksheet.</noscript>
-<script src="assets/review.js"></script>
-<script src="assets/app.js"></script>
+<header><div class="shell nav">
+<a class="brand" href="https://grandbourse.com/?lang=en#house" aria-label="GrandBourse"><img src="assets/gb.svg" alt=""><img src="assets/word.svg" alt="GrandBourse"></a>
+<nav><button id="guideBtn"></button><button id="historyBtn"></button><button id="language"></button></nav>
+</div></header>
+<main id="app" class="shell"></main>
+<div role="status" id="toast" hidden></div>
+<div id="progress" hidden><div><span class="spinner"></span><h2 id="stage"></h2><p id="wait"></p></div></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="body"></div></dialog>
+<input id="photos" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<input id="files" type="file" accept=".pdf,.txt,.csv,.jpg,.jpeg,.webp,.png" multiple hidden>
+<footer class="shell"><p id="privacy"></p><a href="https://github.com/Vailliu5/gb-verify" target="_blank" rel="noopener">GitHub ↗</a></footer>
+<noscript>Enable JavaScript to process your photos on this device.</noscript>
+<script src="assets/vision.js"></script><script src="assets/evidence.js"></script>
+<script src="assets/read.js"></script><script src="assets/verify.js"></script>
 </body></html>

@@ -1,50 +1,49 @@
 # GB Verify
 
-**Can you trace this bottle to its cask? What condition is it in today?**
-GrandBourse uses two separate evidence reviews to answer those questions.
+[**Open GB Verify ↗**](https://vailliu5.github.io/gb-verify/) · [GB Provenance](skills/gb-provenance/SKILL.md) · [GB Vision](skills/gb-vision/SKILL.md)
 
-[Open the interactive demo](https://vailliu5.github.io/gb-verify/) · [GB Provenance](skills/gb-provenance/SKILL.md) · [GB Vision](skills/gb-vision/SKILL.md)
+A collector uploads a whisky photo. GB Verify reads the label, checks the visible bottle and compares the printed identifiers with supporting records. The customer gets a provisional result and a specific next step. English and Simplified Chinese interfaces are available.
 
-## Try it in a minute
+## Try a real cross-check
 
-1. Start with **SS / 9**. Untick *Original cask*. The provenance preview changes to **S**. The physical score remains **9**.
-2. In **GB Vision**, clear *Physical examination completed*. The score becomes **—**. Photographs can flag a concern but cannot earn points.
-3. In **Review log**, compare the previous records. Export the draft and history as JSON before leaving. No photos are exported.
-4. Switch to **A5 / —**. A warehouse can confirm custody of a bottle without confirming what went into it.
+Download the [fictional bottle photo](assets/glenmere.webp), [matching certificate](examples/matching.pdf) and [conflicting certificate](examples/conflict.pdf).
 
-The demo is a local, rule-based worksheet with fictional records. It requires no account or API key. It does not run a live model, contact issuers, conduct blind examinations or issue certificates.
+1. Choose the photo. A recognisable bottle can establish **A**. The number after the slash is a provisional visual estimate. A dash means no complete estimate is available.
+2. Add the matching PDF. Check that the extracted cask is 0417 and the bottle is 027. Matching records support an **S preview**.
+3. Replace the PDF with the conflicting one. Cask 0418 conflicts with 0417, so the combined result is held for review.
 
-## Two reusable AI skills
+The faster “Try a sample bottle” path uses a prepared label transcription and sample text. Its image measurements and matching rules run at the time of review. User uploads go through local OCR or PDF text extraction. No quantity of uploads can grant **SS**.
 
-Each folder contains instructions for a model, evidence requirements, output conventions and acceptance checks. Load a folder in a compatible agent or provide its SKILL.md with redacted records to a document- or image-capable model. The browser demo works separately.
+## What the result means
 
-| Skill | Example request | Output for a reviewer |
-| --- | --- | --- |
-| [GB Provenance](skills/gb-provenance/SKILL.md) | Compare the attached warehouse, regauge and bottling records for cask 0417. Cite each record and show the alcohol balance. | Source references, discrepancies, provisional tier and next evidence request |
-| [GB Vision](skills/gb-vision/SKILL.md) | Check the supplied views for missing angles. Compare both physical reports, if provided. | View-by-view observations, reshoot list and any disputed marks |
-
-**Example.** A cask measured at 200 litres and 55% ABV contains 110 litres of pure alcohol. A purported single run of 360 bottles at 700 mL and 46% would contain 115.92 litres. The discrepancy warrants review. It does not establish fraud.
-
-## Reading the preview
-
-| Provenance | What the record supports |
+| Evidence | Online outcome |
 | --- | --- |
-| A1 | Registration and a unique digital ID |
-| A2 | Linked visual documentation |
-| A3 | Independently checkable transfer or custody on-chain, beyond minting |
-| A4 | Matching documentary history |
-| A5 | Independent third-party confirmation of identity, possession or custody |
-| S | Independently verified source evidence linked to this bottle |
-| SS | A reviewed chain from original cask through ownership, custody and bottling to one physical bottle |
+| One recognisable bottle | A · photo record |
+| A recognised source record matches a cask or batch plus a second identifier, vintage, or both ABV and size | S · provisional match |
+| Material disagreement or unexplained excess alcohol | Hold · reconcile evidence |
+| Bottle submitted for physical inspection | Outside the online flow. SS also requires independently verified origin, custody, title, bottling and physical binding. |
 
-Use the strongest supported tier. Lower steps and on-chain trading are optional. Multi-cask SS is outside the pilot. An unresolved material discrepancy or changed custody pauses the combined preview pending review.
+A receipt alone cannot unlock S. Matching text does not verify the issuer. A formal S needs independent confirmation. The public letter is separate from internal A1–A5 evidence maturity and from the photo score. Formal condition remains ungraded until inspection. The [reviewer worksheet](reviewer.html) is a separate fictional training exercise.
 
-**Physical condition** uses seal (1–4), fill vs the same batch (0–3), label (0–2) and bottle (0–1). Two independent blind reports must agree item by item. A third reviewer resolves disagreements. The worksheet records completed reports. The house-stock safeguards and thresholds remain provisional.
+### Two reusable AI skills
 
-## Run locally
+Give the relevant SKILL.md and redacted source evidence to a compatible model. The browser works independently with deterministic checks and the Tesseract English OCR model. No hosted LLM or paid API key is required.
 
-Open `index.html` with its adjacent `assets/` folder. The browser makes no model or storage requests. Work stays in the tab until you export it. Use redacted samples only.
+- **Provenance** — “Compare the label, warehouse file and bottling record. Cite the matching fields, reconcile the yield and identify the next issuer check.”
+- **Vision** — “Describe what can be seen in these photographs. Compare the measured outline with the visible label and tell me which angles need reshooting.”
 
-Developers can run `node --test tests/review.test.js` with Node 20+ and no dependencies. [The rules](assets/review.js) expose separate provenance, condition and yield checks. [The tests](tests/review.test.js) show accepted inputs and boundary cases.
+### Pilot limits
 
-GrandBourse pilot · For review and discussion. Brand artwork from [GrandBourse](https://grandbourse.com/?lang=en#house). Local fonts include the licences for [Cormorant Garamond](assets/cormorantgaramond.txt) and [Source Sans 3](assets/sourcesans3.txt).
+Front view first, upright on a plain background. Use a clear bottle, amber liquid and light rectangular label. The photo estimate measures silhouette, liquid position and label geometry. It cannot authenticate a seal, detect every scratch or compare actual fill against a verified batch. Thresholds are experimental and have no validated accuracy rate. Glare, non-standard bottles, cropped images and OCR errors can affect the result.
+
+The app accepts up to four photos and six documents (15 MB each). The first five PDF pages are examined. Longer PDFs block promotion. Scans use English OCR. Very complex documents should go to a reviewer. No user-entered title or file name counts as evidence.
+
+Files are read locally. Optional browser storage keeps up to 50 summary snapshots, including extracted identifiers and the name you enter. Photos, raw text and PDFs are excluded. Exported JSON is unsigned. No backend, public registry, wallet, token, NFT or custody claim is created. The [reference schema](database/reference.sql) is a design for future consented calibration data and is inactive.
+
+## Development
+
+Run `python3 -m http.server 8080` in this folder and open http://localhost:8080. Use HTTP or HTTPS so workers and PDF modules load. All runtime assets are served from this origin.
+
+Run `node --test tests/*.js` with Node 20 or newer. The suite covers the public flow, score boundaries and separate reviewer controls. See [image measurements](assets/vision.js), [matching](assets/evidence.js) and [local file processing](assets/read.js).
+
+House artwork and fonts follow [GrandBourse](https://grandbourse.com/?lang=en#house). The sample Glenmere photograph is AI-generated. All example identities and documents are fictional. [Third-party notices](assets/vendor/NOTICE.md)

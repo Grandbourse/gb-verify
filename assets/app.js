@@ -25,8 +25,9 @@ const section=(title,html,open=false)=>`<details ${open?'open':''}><summary>${ti
 const list=items=>'<ul>'+items.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'
 const row=(k,v)=>'<div class="pair"><span>'+k+'</span><b>'+esc(v)+'</b></div>'
 function provenance(){
-  return `<h2>Trace the source</h2><p class="lead">Select only evidence a reviewer has confirmed. '+(sample==='SS'?'Untick the original cask to see where the trail ends.':'Open each section to check what supports this record.')+'</p>`+
-    section('Source trail · SS',check('original','Original cask','Distillery, vintage, cask number and applicable type match warehouse and bottling records.')+
+  return `<h2>Trace the source</h2><p class="lead">Select only evidence a reviewer has confirmed. ${sample==='SS'?'Untick the original cask to see where the trail ends.':'Open each section to check what supports this record.'}</p>`+
+    section('Source trail · SS',check('received','Physical intake','The individual bottle has been received and logged for inspection.')+
+      check('original','Original cask','Distillery, vintage, cask number and applicable type match warehouse and bottling records.')+
       check('custody','Custody and ownership','Bonded storage, transfers and title are verified through bottling.')+
       check('bottling','Bottling and yield','The certificate, date, batch, bottle count, ABV and size match the source.')+
       check('binding','Physical bottle binding','A unique bottle serial links this physical bottle to reliable records and its digital ID.')+

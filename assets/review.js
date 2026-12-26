@@ -11,6 +11,7 @@ const GB = (() => {
     ['Seal integrity',1,4], ['Fill level',0,3], ['Label condition',0,2], ['Bottle condition',0,1]
   ]
   const checks = [
+    ['received','Arrange and record physical receipt of the bottle before an SS review.'],
     ['original','Match the distillery, vintage, cask number and applicable cask type to the records.'],
     ['custody','Verify bonded storage, title, transfers and custody through bottling.'],
     ['bottling','Check the bottling date, lot, yield, ABV and bottle size against the source.'],
@@ -84,7 +85,7 @@ const GB = (() => {
       source:verified,link:verified,issuer:verified?'Sample Bottling Co.':'',method:verified?'Issuer register · lot B417':'',
       date:verified?'2026-05-14':'',scope:verified?(ss?'Cask 0417 through individual seal':'Lot B417 and bottle number'):'',
       gaps:verified?(ss?'None identified in the reviewed scope':'Cask and custody history'):'',
-      original:ss,custody:ss,bottling:ss,binding:ss,reviewed:ss,conflict:false,duplicate:false,changed:false,multi:false,
+      received:ss,original:ss,custody:ss,bottling:ss,binding:ss,reviewed:ss,conflict:false,duplicate:false,changed:false,multi:false,
       useYield:ss,litres:200,measured:55,ml:700,abv:46,count:330,
       views:['Concern','Clear','Obscured','Clear','Clear','Clear'],
       exam:verified,reference:verified,blind:verified,house:false,independent:false,resolved:false,
